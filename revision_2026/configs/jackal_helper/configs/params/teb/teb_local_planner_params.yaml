@@ -1,0 +1,60 @@
+TebLocalPlannerROS:
+
+  odom_topic: odometry/filtered
+  map_frame: odom
+  teb_autosize: True
+  dt_ref: 0.2
+  dt_hysteresis: 0.1
+  max_samples: 500
+  global_plan_overwrite_orientation: True
+
+  oscillation_recovery: False
+  switching_blocking_period: 1.0
+
+  allow_init_with_backwards_motion: True
+  max_global_plan_lookahead_dist: 3.0
+  global_plan_viapoint_sep: 0.4
+  global_plan_prune_distance: 1.5
+
+  max_vel_x: 1.5
+  max_vel_x_backwards: 0.2
+  max_vel_theta: 2.2
+  acc_lim_x: 3.0
+  acc_lim_theta: 3.5
+
+  footprint_model:
+    type: polygon
+    vertices: [[-0.21, -0.165], [-0.21, 0.165], [0.21, 0.165], [0.21, -0.165]]
+
+  xy_goal_tolerance: 0.25
+  yaw_goal_tolerance: 0.1
+  free_goal_vel: False
+
+  min_obstacle_dist: 0.15
+  inflation_dist: 0.2
+  include_costmap_obstacles: True
+  costmap_obstacles_behind_robot_dist: 0.5
+  obstacle_poses_affected: 50
+
+  no_inner_iterations: 10
+  no_outer_iterations: 4
+  optimization_activate: True
+  optimization_verbose: False
+  penalty_epsilon: 0.1
+
+  weight_max_vel_x: 2
+  weight_max_vel_theta: 1
+  weight_acc_lim_x: 1
+  weight_acc_lim_theta: 1
+  weight_kinematics_nh: 300
+  weight_kinematics_forward_drive: 0.0
+  weight_optimaltime: 3.0
+  weight_shortest_path: 0.2
+  weight_obstacle: 15
+
+  publish_via_points: True
+  publish_feedback: True
+
+  disable_optimizations: False
+
+

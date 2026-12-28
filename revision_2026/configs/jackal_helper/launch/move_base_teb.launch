@@ -1,0 +1,23 @@
+<launch>
+  <node pkg="move_base" type="move_base" name="move_base" output="screen" respawn="false">
+
+    <!-- Common costmap parameters: inflation, obstacle layer -->
+    <rosparam file="$(find jackal_helper)/configs/params/costmap_common_params.yaml" command="load" ns="global_costmap" />
+    <rosparam file="$(find jackal_helper)/configs/params/costmap_common_params.yaml" command="load" ns="local_costmap" />
+
+    <!-- Costmap parameters for TEB, each in its own namespace -->
+    <rosparam file="$(find jackal_helper)/configs/params/teb/global_costmap_params_teb.yaml" command="load" ns="global_costmap" />
+    <rosparam file="$(find jackal_helper)/configs/params/teb/local_costmap_params_teb.yaml" command="load" ns="local_costmap" />
+
+    <!-- Parameters of move_base and TEB -->
+    <rosparam file="$(find jackal_helper)/configs/params/teb/move_base_teb.yaml" command="load" />
+    <rosparam file="$(find jackal_helper)/configs/params/teb/teb_local_planner_params.yaml" command="load" />
+
+    <!-- Planner types -->
+    <param name="base_global_planner" type="string" value="navfn/NavfnROS" />
+    <param name="base_local_planner" type="string" value="teb_local_planner/TebLocalPlannerROS" />
+
+    <remap from="odom" to="odometry/filtered" />
+  </node>
+</launch>
+

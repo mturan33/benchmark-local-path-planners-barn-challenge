@@ -14,16 +14,20 @@ Autonomous navigation in complex environments is a critical challenge in robotic
 
 A research paper detailing the findings from this framework is currently under review and will be published soon.
 
+## Records of 2026
+
+The folder [`revision_2026/`](revision_2026/) holds the records of the revised paper: eight planner configurations on all 300 maps, 2,400 runs, with logs, results, configurations and the scripts that made them. The paper uses these runs. The files in `experiments/` are from 2025, and the paper does not use them.
+
 ## Key Features
 
--   **Reproducible Framework:** Standardized ROS/Gazebo setup for testing seven different local planners under identical conditions across 300 unique maps.
+-   **Reproducible Framework:** Standardized ROS/Gazebo setup for testing local planners under identical conditions across 300 unique maps.
 -   **Automated Metric Collection:** Custom ROS logger nodes that automatically capture over 14 key performance metrics, including success rate, total time, path efficiency, control effort, and path smoothness.
 -   **Modular Workspace Structure:** Each learning-based planner is isolated in its own Catkin workspace and Python virtual environment to manage complex and often conflicting dependencies.
 -   **Analysis and Visualization Scripts:** Includes Python scripts to process raw metric data, perform statistical significance tests (Wilcoxon signed-rank test with Holm-Bonferroni correction), and generate comparative plots and heatmaps.
 
 ## Algorithms Benchmarked
 
-This study evaluates seven distinct planners, grouped into two categories:
+The records of 2026 cover TEB, EBand, FastDWA, two DWA configurations, APPLR, LfLH (branch `LfH`) and E2E. The runs of 2025 cover the planners below, grouped into two categories:
 
 #### Classical Planners
 -   **DWA** (Dynamic Window Approach)
@@ -32,7 +36,7 @@ This study evaluates seven distinct planners, grouped into two categories:
 -   **FastDWA** (A performance-optimized variant of DWA)
 
 #### Learning-Based Planners
--   **SAC** (Soft Actor-Critic)
+-   **SAC** (Soft Actor-Critic): the workspace is included, but SAC was not tested. The runs labeled SAC in the files of 2025 were made with the default DWA planner.
 -   **APPLR** (Adaptive Planner Parameter Learning from Reinforcement)
 -   **LfH** (Learning from Hallucination)
 
