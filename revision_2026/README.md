@@ -66,4 +66,4 @@ The scripts in `run/` need the folder of the clones and containers in the variab
 
 ## Relation to the older files
 
-The folder `experiments/` holds the runs of 2025. The paper does not use them. In those files, runs labeled SAC were made with the default DWA planner, runs that reached the time limit have no row in the metric tables, and FastDWA, LfH and APPLR used another version of the Jackal packages.
+The folder `experiments/` holds the runs of 2025. The paper does not use them. In those files, runs labeled SAC were made with the default DWA planner, 121 of the runs that reached the time limit have no row in the metric tables, and FastDWA, LfH and APPLR used another version of the Jackal packages.
