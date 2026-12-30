@@ -16,7 +16,7 @@ A research paper detailing the findings from this framework is currently under r
 
 ## Records of 2026
 
-The folder [`revision_2026/`](revision_2026/) holds the records of the revised paper: eight planner configurations on all 300 maps, 2,400 runs, with logs, results, configurations and the scripts that made them. The paper uses these runs. The files in `experiments/` are from 2025, and the paper does not use them.
+The folder [`revision_2026/`](revision_2026/) holds the records of the revised paper: eight planner configurations on all 300 maps, 2,400 runs, with logs, results, configurations and the scripts that made them. It also holds a second complete set of 2,400 runs and two checks: LfLH without the planner that runs beside it (300 maps), and TEB with a slower simulation (50 maps). The paper uses these runs. The files in `experiments/` are from 2025, and the paper does not use them.
 
 ## Key Features
 
@@ -56,13 +56,11 @@ The repository is organized to ensure modularity and ease of use. Each learning-
 │
 ├── experiments/               # Main directory for running tests and analysis
 │   ├── metrics/               # Raw and summarized metric CSV files are stored here
-│   ├── planners/              # Launch and config files for each planner
-│   ├── results/               # Output directory for generated graphs and plots
-│   ├── run_experiment.py      # Master script to run experiments in batches
+│   ├── auto_logger.py         # Script that started the runs of 2025
 │   ├── metric_statistics.py   # Script for statistical analysis and heatmap generation
 │   └── ...
 │
-└── venvs/                     # Python virtual environments for each learning-based planner
+└── revision_2026/             # Records and scripts of the revised paper
 ```
 
 ## Installation and Setup
@@ -88,15 +86,13 @@ Each learning-based planner requires a specific set of Python packages. We use v
 python3 -m venv venvs/sac_env
 source venvs/sac_env/bin/activate
 
-# Install required packages from its requirements file
-# Note: You will need to create a requirements.txt file for each environment based on the dependencies.
-pip install -r ws_barn_sac/requirements.txt 
+# Install the packages the planner needs. This repository holds no requirements files.
 # Example requirements might include: torch, gym==0.21.0, numpy, rospkg, etc.
 
 # Deactivate when done
 deactivate
 ```
-*Repeat this process for each learning-based planner (LfH, Applr) using their respective requirements.*
+*Repeat this process for each learning-based planner (LfH, Applr) with the packages it needs.*
 
 **Important Note on ROS & Python:** ROS Melodic uses Python 2 by default, but many modern RL libraries require Python 3. The provided scripts and workspaces are configured to handle this, but ensure you install system-level ROS dependencies correctly. For packages like `pyyaml` needed by ROS tools, you may need to install it for Python 2:
 ```bash
@@ -107,6 +103,14 @@ sudo apt-get install python-yaml
 
 #### 4. Build ROS Workspaces
 You need to build each Catkin workspace individually.
+
+Most package folders in `ws_*/src/` are links to commits of other repositories, and a clone leaves them empty. Fill them before you build. This command lists the commit of each link of a workspace:
+
+```bash
+git ls-tree HEAD ws_barn_dwa_eband_teb/src/
+```
+
+The commits of `the-barn-challenge` belong to the BARN Challenge repository, which [`revision_2026/README.md`](revision_2026/README.md) clones.
 
 ```bash
 # Example for the classical planners workspace
@@ -119,45 +123,31 @@ cd ..
 
 ## Running Experiments
 
-All experiments are managed from the `experiments/` directory.
+#### Runs of 2026
 
-#### 1. Running a Single Trial
-To run a single experiment for a specific planner on a specific world:
+The scripts in [`revision_2026/run/`](revision_2026/run/) made the runs of the revised paper. They need two folders, which the section "Run the planners" of [`revision_2026/README.md`](revision_2026/README.md) names. The containers are not in this repository.
+
+| Script | Task |
+|---|---|
+| `make_trees.py` | makes one copy of the BARN Challenge code for each planner |
+| `one.py` | makes one run of one planner on one map in its own container |
+| `all8.py` | runs all eight planners map by map and repeats a run that does not count |
+| `table.py` | prints the table of the planners |
+
+The planner names are those of `run/all8.py`, and the maps have the numbers 0 to 299:
 
 ```bash
-# 1. Navigate to the experiments directory
-cd experiments/
-
-# 2. Activate the correct Python environment if needed (for learning-based planners)
-# source ../venvs/sac_env/bin/activate
-
-# 3. Source the relevant ROS workspace
-source ../ws_barn_dwa_eband_teb/devel/setup.bash
-
-# 4. Execute the master run script
-# Usage: python3 run_experiment.py --planner <planner_name> --world <world_id> [--gui]
-python3 run_experiment.py --planner dwa --world 10 --gui
+python3 one.py TEB 10 <output_folder>
+python3 all8.py <output_folder> 3
 ```
--   `<planner_name>` can be `dwa`, `teb`, `eband`, `fastdwa`, `sac`, `applr`, `lfh`.
--   `<world_id>` is a number from 0 to 299.
--   `--gui` is an optional flag to launch the Gazebo client for visualization.
 
-#### 2. Running in Batches
-The `run_experiment.py` script can be easily modified or wrapped in a bash script to run trials in a loop. For example:```bash
-#!/bin/bash
-PLANNERS=("dwa" "teb" "eband" "sac")
-for planner in "${PLANNERS[@]}"; do
-  for i in {0..299}; do
-    echo "Running $planner on world $i"
-    python3 run_experiment.py --planner "$planner" --world "$i"
-  done
-done```
+#### Runs of 2025
 
-The script automatically handles launching the correct ROS nodes, Gazebo world, and the metric logger for each trial.
+`experiments/auto_logger.py` is the script of 2025 that started a planner and the metric logger for each run. It expects this repository in the home folder under the name `3v3`, and the start scripts `run_dwa.py`, `run_eband.py` and `run_teb.py`, which are not in this repository. It is kept as a record.
 
 ## Analyzing Results
 
-After running the experiments, raw data is saved in `experiments/metrics/`. You can generate summary statistics and publication-ready plots using the provided analysis script.
+The steps for the runs of 2026 are in [`revision_2026/README.md`](revision_2026/README.md). The metrics of the runs of 2025 are in `experiments/metrics/`. You can generate summary statistics and publication-ready plots using the provided analysis script.
 
 ```bash
 # Navigate to the experiments directory
@@ -189,18 +179,17 @@ If you use this framework, code, or results in your research, please consider ci
 
 **BARN Dataset Paper:**
 ```bibtex
-@inproceedings{xiao2021agile,
-  title={Agile Robot Navigation through Hallucinated Learning and Sober Deployment},
-  author={Xiao, Xiaojian and Liu, Bo and Stone, Peter},
-  booktitle={2021 IEEE International Conference on Robotics and Automation (ICRA)},
-  pages={11501--11507},
-  year={2021},
+@inproceedings{perille2020benchmarking,
+  title={Benchmarking Metric Ground Navigation},
+  author={Perille, Daniel and Truong, Abigail and Xiao, Xuesu and Stone, Peter},
+  booktitle={2020 IEEE International Symposium on Safety, Security, and Rescue Robotics (SSRR)},
+  year={2020},
   organization={IEEE}
 }
 ```
 
 ## License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License.
 
 ---
 

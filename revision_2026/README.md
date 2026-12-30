@@ -65,7 +65,7 @@ The runs were made in parallel, at most three at a time, and at most two on maps
 
 ## Second set and two checks
 
-The tables and figures of the paper use the first set. The three folders below were added on 30 December 2026. Each holds `logs/`, `results/` and `analysis/check_logs.py`; the tables of the runs have the columns of `runs_all.csv`, and `pose_robot_*.csv.gz` holds the position and heading of the robot in the simulator beside its own estimate during every run.
+All result tables and figures of the paper except Table 5 use the first set; Table 5 compares the two sets. The three folders below were added on 30 December 2026. Each holds `logs/`, `results/` and `analysis/check_logs.py`; the tables of the runs have the columns of `runs_all.csv`, and `pose_robot_*.csv.gz` holds the position and heading of the robot in the simulator beside its own estimate during every run.
 
 `second_set/` repeats all 2,400 runs with the same programs, parameters and rule for counted runs. `second_set/analysis/compare_sets.py` prints the comparison of the two sets, the tests of all pairs and the tests of the two checks. TEB reached the goal on 272 maps in the first set and on 271 in the second, LfLH on 269 and 268. Between 11 and 24 percent of the maps, depending on the planner, were solved in only one of the two sets. TEB or LfLH solved 97.7 percent of the maps (mean of the four combinations of runs), two runs of LfLH 96.7 percent: a difference of 1.0 percentage points with a 95 percent interval of -0.8 to 2.2. No pair of planners has an interval above zero. If one set is used to choose the planner for each map and the other set to test this choice, TEB with LfLH gains 1.8 points (0.2 to 3.7).
 
